@@ -1,73 +1,101 @@
-# React + TypeScript + Vite
+# Transaction Risk Monitor — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A single-page React application for monitoring, reviewing, and importing financial transaction data with risk flagging.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Tech Stack
 
-## React Compiler
+| Tool | Purpose |
+|---|---|
+| React 19 + Vite | UI framework and build tooling |
+| TypeScript | Type safety across components and API layer |
+| TanStack Query v5 | Server state management, caching, and pagination |
+| React Router v7 | Client-side routing |
+| shadcn/ui + Radix UI | Accessible UI component primitives |
+| Tailwind CSS v3 | Utility-first styling |
+| Lucide React | Icon library |
+| Sonner | Toast notifications |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Dashboard Stats** — Live summary cards showing total, flagged, high-risk, and suspicious transaction counts
+- **Transaction Table** — Paginated table with colour-coded rows for `HIGH_RISK` and `SUSPICIOUS` transactions
+- **CSV Import** — Upload a `.csv` file to bulk-import transactions
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Getting Started
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+**Prerequisites:** Node.js 18+
+
+```bash
+# Install dependencies
+npm install
+
+# Start the development server
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The app runs at `http://localhost:5173` by default.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+The backend API is expected at `http://localhost:3000/api/v1/transaction`. Update `src/services/transactionApi.ts` if your backend runs on a different port.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+# Build for production
+npm run build
+
+# Preview the production build
+npm run preview
 ```
+
+---
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── CsvUpload.tsx        # Page to upload CSV file
+│   ├── DashboardStats.tsx   # Summary stat cards
+│   ├── TransactionTable.tsx # Paginated transaction table
+│   └── ui/                  # shadcn/ui primitives
+├── hooks/
+│   ├── useTransactions.ts   # Paginated transactions query
+│   └── useDashboard.ts      # Dashboard stats query
+├── services/
+│   └── transactionApi.ts    # Fetch wrapper for all API calls
+├── types/
+│   └── transaction.ts       # Shared TypeScript interfaces
+└── pages/
+    └── Index.tsx            # Main page layout
+```
+
+---
+
+## API Endpoints Used
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/v1/transaction?page=&perPage=` | Fetch paginated transactions |
+| `GET` | `/api/v1/transaction/dashboard` | Fetch dashboard summary stats |
+| `POST` | `/api/v1/transaction/import` | Import transactions from CSV |
+
+---
+
+## AI Usage Disclosure
+
+AI assistance was used in the following limited and specific capacities:
+
+**1. shadcn/ui and React version compatibility**
+shadcn/ui components are built on top of Radix UI primitives, and compatibility between specific Radix packages, shadcn component versions, and React 19 is non-trivial. AI was used to quickly identify which combinations of package versions were stable together, saving time that would otherwise be spent reading through multiple changelogs and GitHub issues.
+
+**2. Loading state UI pattern for CSV upload**
+AI was used to suggest the standard shadcn/ui loading pattern as this is a UI convention specific to the shadcn/ui ecosystem.
+
+**3. README drafting**
+AI was used to structure and write this README for clarity and consistency.
+
+All core implementation decisions were made independently, including the overall component architecture, the API service layer design, pagination logic, risk flag colour coding, and the decision to use TanStack Query for server state management.
